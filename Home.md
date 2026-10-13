@@ -7,7 +7,7 @@ This wiki is a map and a set of explainers. **The repository is the source of tr
 | If you want to… | Read |
 | --- | --- |
 | Understand what Chirp is and why it works this way | [docs/product-model.md](https://github.com/barahn/chirp/blob/develop/docs/product-model.md) |
-| Know how relays work, and why they don't form a cluster | [[How relays work]] |
+| Know how relays work, why they don't form a cluster, and the blind Nostr path | [[How relays work]] |
 | Run a relay (Proxmox LXC, Podman, systemd) | [docs/relay.md](https://github.com/barahn/chirp/blob/develop/docs/relay.md) |
 | Make sessions work across NATs (STUN/TURN) | [docs/stun-turn.md](https://github.com/barahn/chirp/blob/develop/docs/stun-turn.md) |
 | Try Chirp from source | [README](https://github.com/barahn/chirp#try-it-from-source) |
