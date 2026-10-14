@@ -1,6 +1,6 @@
 Chirp's servers are standalone. Two of them never share state, so they don't group into a cluster or a federation. A Chirp is never a node that relays for other people either. This page explains why, the two ways two Chirps meet today, and what is still missing before a public service.
 
-The authoritative texts are decision 5 in [docs/product-model.md](https://github.com/barahn/chirp/blob/develop/docs/product-model.md) and §4.5–§4.8 of [HANDOFF.md](https://github.com/barahn/chirp/blob/develop/HANDOFF.md). Running a server is covered in [docs/relay.md](https://github.com/barahn/chirp/blob/develop/docs/relay.md).
+The authoritative texts are decision 5 in [docs/product-model.md](https://github.com/barahn/chirp/blob/main/docs/product-model.md) and §4.5–§4.8 of [HANDOFF.md](https://github.com/barahn/chirp/blob/main/HANDOFF.md). Running a server is covered in [docs/relay.md](https://github.com/barahn/chirp/blob/main/docs/relay.md).
 
 ## The server: `chirp-relay`
 
@@ -11,7 +11,7 @@ The authoritative texts are decision 5 in [docs/product-model.md](https://github
 - On the trusted path below, it also carries the **consent request** and the **WebRTC signalling** (offers, answers, ICE candidates).
 - On the Nostr path, it only **looks up** a code and returns how to reach its owner.
 
-In both cases, the session itself (screen, input, clipboard, files) does **not** pass through it. The session travels over WebRTC between the two Chirps: directly when the network allows it, through a TURN server when it does not ([docs/stun-turn.md](https://github.com/barahn/chirp/blob/develop/docs/stun-turn.md)).
+In both cases, the session itself (screen, input, clipboard, files) does **not** pass through it. The session travels over WebRTC between the two Chirps: directly when the network allows it, through a TURN server when it does not ([docs/stun-turn.md](https://github.com/barahn/chirp/blob/main/docs/stun-turn.md)).
 
 ## Why servers are islands
 
@@ -58,7 +58,7 @@ With a list of Nostr relays (`wss://…`), the server becomes blind (decision 5;
 
 Self-hosting keeps working with no restrictions:
 
-- **Trusted path:** run your own `chirp-relay` ([docs/relay.md](https://github.com/barahn/chirp/blob/develop/docs/relay.md)), and point both Chirps at it.
+- **Trusted path:** run your own `chirp-relay` ([docs/relay.md](https://github.com/barahn/chirp/blob/main/docs/relay.md)), and point both Chirps at it.
 - **Blind path:** the same `chirp-relay` serves as the lookup. Use any Nostr relays, or run your own.
 
 | | Trusted relay (default) | Over Nostr (`-nostr`) |
