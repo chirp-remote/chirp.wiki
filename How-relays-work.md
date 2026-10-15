@@ -46,7 +46,7 @@ With a list of Nostr relays (`wss://…`), the server becomes blind (decision 5;
 - **Before anyone is asked to consent,** the two Chirps run a **PAKE** (CPace) over the four secret digits. Each end comes out with the other's key, and the session is signed with those keys. A wrong secret fails visibly at both ends. A key the lookup returns that is not the owner's fails the PAKE, so even the lookup is not trusted.
 - **Nostr relays see only gift-wrapped, encrypted messages** (NIP-59, NIP-44): that some key received something, and when and how much. Input, clipboard and files stay on WebRTC data channels.
 - **Guessing is bounded:** every lookup spends a code, metered per address by the server. Each secret serves one PAKE. A link is given up after 3 failed or abandoned PAKEs.
-- **The paths coexist:** an owner on Nostr can still be helped through the trusted relay by a Chirp without `-nostr`.
+- **The paths coexist:** an owner on Nostr can still be helped through the trusted relay by a Chirp without `-nostr`, which uses the code's six routing digits. The other way round does not work: an owner without Nostr shows six digits, and a helper on Nostr cannot use them. Its Chirp says the code is incomplete, before spending anything.
 
 ## What is still missing
 
