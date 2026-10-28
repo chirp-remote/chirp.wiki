@@ -11,6 +11,7 @@ This wiki is a map and a set of explainers. **The repository is the source of tr
 | Understand what Chirp is and why it works this way | [docs/product-model.md](https://github.com/barahn/chirp/blob/main/docs/product-model.md) |
 | Know how relays work, why they don't form a cluster, and the blind Nostr path | [[How relays work]] |
 | Run a relay (Proxmox LXC, Podman, systemd) | [docs/relay.md](https://github.com/barahn/chirp/blob/main/docs/relay.md) |
+| Add your relay to the public network, and to [status.usechirp.app](https://status.usechirp.app) | [docs/joining-the-network.md](https://github.com/barahn/chirp/blob/main/docs/joining-the-network.md) |
 | Make sessions work across NATs (STUN/TURN) | [docs/stun-turn.md](https://github.com/barahn/chirp/blob/main/docs/stun-turn.md) |
 | Try Chirp from source | [README](https://github.com/barahn/chirp#try-it-from-source) |
 | Continue development | [HANDOFF.md](https://github.com/barahn/chirp/blob/main/HANDOFF.md), [CONTRIBUTING.md](https://github.com/barahn/chirp/blob/main/CONTRIBUTING.md), [docs/branching.md](https://github.com/barahn/chirp/blob/main/docs/branching.md) |
