@@ -7,19 +7,19 @@ This wiki is a map and a set of explainers. **The repository is the source of tr
 | If you want to… | Read |
 | --- | --- |
 | See Chirp as people will meet it | [usechirp.app](https://usechirp.app) |
-| Know where it stands today | [README, Status](https://github.com/barahn/chirp#status), and the [releases](https://github.com/barahn/chirp/releases) |
-| Understand what Chirp is and why it works this way | [docs/product-model.md](https://github.com/barahn/chirp/blob/main/docs/product-model.md) |
+| Know where it stands today | [README, Status](https://github.com/chirp-remote/chirp#status), and the [releases](https://github.com/chirp-remote/chirp/releases) |
+| Understand what Chirp is and why it works this way | [docs/product-model.md](https://github.com/chirp-remote/chirp/blob/main/docs/product-model.md) |
 | Know how relays work, why they don't form a cluster, and the blind Nostr path | [[How relays work]] |
-| Run a relay (Proxmox LXC, Podman, systemd) | [docs/relay.md](https://github.com/barahn/chirp/blob/main/docs/relay.md) |
-| Add your relay to the public network, and to [status.usechirp.app](https://status.usechirp.app) | [docs/joining-the-network.md](https://github.com/barahn/chirp/blob/main/docs/joining-the-network.md) |
-| Make sessions work across NATs (STUN/TURN) | [docs/stun-turn.md](https://github.com/barahn/chirp/blob/main/docs/stun-turn.md) |
-| Try Chirp from source | [README](https://github.com/barahn/chirp#try-it-from-source) |
-| Continue development | [HANDOFF.md](https://github.com/barahn/chirp/blob/main/HANDOFF.md), [CONTRIBUTING.md](https://github.com/barahn/chirp/blob/main/CONTRIBUTING.md), [docs/branching.md](https://github.com/barahn/chirp/blob/main/docs/branching.md) |
-| See the pipeline and its security gates | [docs/devsecops.md](https://github.com/barahn/chirp/blob/main/docs/devsecops.md) |
-| See where Chirp sits beside remotekit and Barahn | [ECOSYSTEM.md](https://github.com/barahn/chirp/blob/main/ECOSYSTEM.md) |
-| Ask a question, or discuss an idea | [Discussions](https://github.com/barahn/chirp/discussions). Never post a Chirp code or link there |
-| Report a vulnerability | [SECURITY.md](https://github.com/barahn/chirp/blob/main/SECURITY.md). Do not open a public issue |
+| Run a relay (Proxmox LXC, Podman, systemd) | [docs/relay.md](https://github.com/chirp-remote/chirp/blob/main/docs/relay.md) |
+| Add your relay to the public network, and to [status.usechirp.app](https://status.usechirp.app) | [docs/joining-the-network.md](https://github.com/chirp-remote/chirp/blob/main/docs/joining-the-network.md) |
+| Make sessions work across NATs (STUN/TURN) | [docs/stun-turn.md](https://github.com/chirp-remote/chirp/blob/main/docs/stun-turn.md) |
+| Try Chirp from source | [README](https://github.com/chirp-remote/chirp#try-it-from-source) |
+| Continue development | [HANDOFF.md](https://github.com/chirp-remote/chirp/blob/main/HANDOFF.md), [CONTRIBUTING.md](https://github.com/chirp-remote/chirp/blob/main/CONTRIBUTING.md), [docs/branching.md](https://github.com/chirp-remote/chirp/blob/main/docs/branching.md) |
+| See the pipeline and its security gates | [docs/devsecops.md](https://github.com/chirp-remote/chirp/blob/main/docs/devsecops.md) |
+| See where Chirp sits beside remotekit and Barahn | [ECOSYSTEM.md](https://github.com/chirp-remote/chirp/blob/main/ECOSYSTEM.md) |
+| Ask a question, or discuss an idea | [Discussions](https://github.com/chirp-remote/chirp/discussions). Never post a Chirp code or link there |
+| Report a vulnerability | [SECURITY.md](https://github.com/chirp-remote/chirp/blob/main/SECURITY.md). Do not open a public issue |
 
-Everyone taking part follows the [Code of Conduct](https://github.com/barahn/chirp/blob/main/CODE_OF_CONDUCT.md).
+Everyone taking part follows the [Code of Conduct](https://github.com/chirp-remote/chirp/blob/main/CODE_OF_CONDUCT.md).
 
-Planned work is tracked in the [issues](https://github.com/barahn/chirp/issues) and on the [Chirp roadmap](https://github.com/orgs/barahn/projects/2).
+Planned work is tracked in the [issues](https://github.com/chirp-remote/chirp/issues) and on the [Chirp roadmap](https://github.com/orgs/chirp-remote/projects/1).
