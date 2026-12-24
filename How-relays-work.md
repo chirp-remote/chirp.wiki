@@ -1,6 +1,6 @@
-Chirp's servers are standalone. Two of them never share state, so they don't group into a cluster or a federation. A Chirp is never a node that relays for other people either. This page explains why, the two ways two Chirps meet today, and what is still missing before a public service.
+Chirp's servers are standalone. Two of them never share state, so they don't group into a cluster or a federation. A Chirp is never a node that relays for other people either. This page explains why, the two ways two Chirps meet, and which one a Chirp uses.
 
-The authoritative texts are decision 5 in [docs/product-model.md](https://github.com/chirp-remote/chirp/blob/main/docs/product-model.md) and §4.5–§4.8 of [HANDOFF.md](https://github.com/chirp-remote/chirp/blob/main/HANDOFF.md). Running a server is covered in [docs/relay.md](https://github.com/chirp-remote/chirp/blob/main/docs/relay.md).
+The authoritative texts are decision 5 in [docs/product-model.md](https://github.com/chirp-remote/chirp/blob/main/docs/product-model.md) and [docs/protocol.md](https://github.com/chirp-remote/chirp/blob/main/docs/protocol.md). Running a server is covered in [docs/relay.md](https://github.com/chirp-remote/chirp/blob/main/docs/relay.md).
 
 ## The server: `chirp-relay`
 
@@ -30,9 +30,9 @@ So the decentralized part is the **Nostr relay network**. It is not a federation
 
 ## Two ways to meet today
 
-### The trusted relay (the default)
+### The trusted relay
 
-Without `-nostr`, the code has **six digits** (`482-913`), and `chirp-relay` carries everything: the code, the consent request and the signalling. It sees the whole code, so in principle it could impersonate either end. That is acceptable for a server its users run or trust themselves, and it is why no public server is offered on this path.
+With a server of your own and no `-nostr`, the code has **six digits** (`482-913`), and `chirp-relay` carries everything: the code, the consent request and the signalling. It sees the whole code, so in principle it could impersonate either end. That is acceptable for a server its users run or trust themselves.
 
 ### Over Nostr, blind (`-nostr` / `CHIRP_NOSTR`)
 
@@ -48,11 +48,18 @@ With a list of Nostr relays (`wss://…`), the server becomes blind (decision 5;
 - **Guessing is bounded:** every lookup spends a code, metered per address by the server. Each secret serves one PAKE. A link is given up after 3 failed or abandoned PAKEs.
 - **The paths coexist:** an owner on Nostr can still be helped through the trusted relay by a Chirp without `-nostr`, which uses the code's six routing digits. The other way round does not work: an owner without Nostr shows six digits, and a helper on Nostr cannot use them. Its Chirp says the code is incomplete, before spending anything.
 
-## What is still missing
+## Which path a Chirp uses
 
-- **A public server.** Chirp does not offer one yet. For now, people run their own `chirp-relay`, or one they trust.
-- **A default list of Nostr relays.** `-nostr` must be given explicitly.
-- **Known limits of the Nostr path:** relays are not redialled (when every relay drops, a session in progress ends); relays that require NIP-42 auth can't be used; a request is open for 2 minutes. HANDOFF.md §4.7 and §4.8 track these.
+| | Without `-relay` (Chirp's default server) | With `-relay` (a server you choose) |
+| --- | --- | --- |
+| Current code (`main`) | Over Nostr, with default Nostr relays | The trusted relay, unless you also give `-nostr` |
+| Releases up to `v0.6.0-rc.1` | The trusted relay, unless you also give `-nostr` | The trusted relay, unless you also give `-nostr` |
+
+On a release up to `v0.6.0-rc.1`, give `-nostr` on both sides if you don't want the default server to see the whole code.
+
+## Known limits
+
+- **The Nostr path:** relays are not redialled (when every relay drops, a session in progress ends); relays that require NIP-42 auth can't be used; a request is open for 2 minutes. [docs/protocol.md](https://github.com/chirp-remote/chirp/blob/main/docs/protocol.md) tracks these.
 
 ## Self-hosting
 
@@ -61,7 +68,7 @@ Self-hosting keeps working with no restrictions:
 - **Trusted path:** run your own `chirp-relay` ([docs/relay.md](https://github.com/chirp-remote/chirp/blob/main/docs/relay.md)), and point both Chirps at it.
 - **Blind path:** the same `chirp-relay` serves as the lookup. Use any Nostr relays, or run your own.
 
-| | Trusted relay (default) | Over Nostr (`-nostr`) |
+| | Trusted relay | Over Nostr |
 | --- | --- | --- |
 | Code | 6 digits | 6 + 4 digits |
 | What the server sees | The whole code, the consent request and the signalling | The routing part only |
@@ -69,4 +76,4 @@ Self-hosting keeps working with no restrictions:
 | Ends bound by the PAKE | No | Yes |
 | Can the server impersonate an end | In principle, yes | No |
 | Shares state with other servers | No | No. The decentralization comes from Nostr |
-| Fit for a public service | No | That's the goal. Still missing: the public server and a default relay list |
+| Fit for a public service | No | Yes, that is what it is for |
